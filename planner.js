@@ -35,7 +35,7 @@ export function createPlan(profile) {
       item('d1-lunch', '12:00', '汉口午餐与午休', '约 2 小时', '就近用餐', saving ? 35 : 55, '留出完整休息时间，不把一天排得太满。', 'food-street', 'indoor'),
       profile.community
         ? item('d1-afternoon', '14:30', 'SPU 江岸社区参访', '约 1 小时', ride, 0, '参访为待确认安排，需先联系社区核对地址、接待时间与名额。', 'community-1', 'indoor')
-        : item('d1-afternoon', '14:30', '江汉关博物馆', '约 1 小时', ride, 0, '了解汉口城市记忆；开放与预约情况需出发前核实。', 'hankou', 'indoor'),
+        : item('d1-afternoon', '14:30', '江汉关博物馆', '约 1 小时', ride, 0, '了解汉口城市记忆；开放与预约情况需出发前核实。', 'jianghanguan', 'indoor'),
       item('d1-evening', '17:00', '汉口江滩看江', easy ? '约 30 分钟' : '约 1 小时', ride, 0, '选一段临江步道看看江景；天气不适合时可换室内。', 'river-evening'),
     ] },
     { id: 'day-2', title: '武昌山水之间', subtitle: '黄鹤楼下，东湖风里', zone: '武昌片区', items: [
@@ -45,7 +45,7 @@ export function createPlan(profile) {
       item('d2-evening', '17:00', '中华路城市阳台', easy ? '约 30 分钟' : '约 1 小时', ride, 0, '看长江大桥和江岸风景；是否看得到晚霞以当天为准。', 'river-evening'),
     ] },
     { id: 'day-3', title: '留半日给文化', subtitle: '从一件文物，读懂一座城', zone: '武昌片区', items: [
-      item('d3-morning', '09:30', '湖北省博物馆', '约 2 小时', ride, 0, '需提前核对预约、开放日期与可用时段，预约成功后再确认行程。', 'hankou', 'indoor'),
+      item('d3-morning', '09:30', '湖北省博物馆', '约 2 小时', ride, 0, '需提前核对预约、开放日期与可用时段，预约成功后再确认行程。', 'hubei-museum', 'indoor'),
       item('d3-lunch', '12:00', '午餐与午休', '约 2 小时', '就近用餐', saving ? 35 : 55, '行程留白，适合带长辈或孩子的节奏。', 'food-street', 'indoor'),
       item('d3-afternoon', '14:30', '东湖畔自由时光', '约 1 小时', ride, 0, '找一处湖边坐坐，也可以提前结束，为返程留足余量。', 'east-lake'),
     ] },
@@ -60,7 +60,7 @@ export function changeAfternoonToIndoor(plan, targetDay = 2) {
   const afternoon = target.items.filter(i => Number(i.time.split(':')[0]) >= 13);
   for (const [index, entry] of afternoon.entries()) {
     Object.assign(entry, index === 0
-      ? { place: targetDay === 1 ? '江汉关博物馆' : '湖北省博物馆', kind: 'indoor', duration: '约 1.5 小时', cost: 0, note: '室内备选，需先核对开放与预约；无名额时可再换方案。', image: 'hankou' }
+      ? { place: targetDay === 1 ? '江汉关博物馆' : '湖北省博物馆', kind: 'indoor', duration: '约 1.5 小时', cost: 0, note: '室内备选，需先核对开放与预约；无名额时可再换方案。', image: targetDay === 1 ? 'jianghanguan' : 'hubei-museum' }
       : { place: '就近室内茶歇', kind: 'indoor', duration: '约 45 分钟', cost: 35, note: '游览结束后就近找室内休息点，店铺和消费以现场为准。', image: 'food-street' });
   }
   next.changedIds = afternoon.map(i => i.id);

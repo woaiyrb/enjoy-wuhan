@@ -4,6 +4,8 @@
 
 - yellow-crane.webp：2026武汉旅游产品手册，PDF 第6页，黄鹤楼实景。
 - east-lake.webp：同手册，PDF 第8页，东湖绿道。
+- hubei-museum.webp：同手册，PDF 第16页，湖北省博物馆。
+- jianghanguan.webp：同手册，PDF 第19页，江汉关博物馆。
 - hankou.webp：同手册，PDF 第65页，巴公房子街区。
 - river-evening.webp：同手册，PDF 第69页，中华路城市阳台。
 - sunrise.webp：同手册，PDF 第70页，凌波门日出。

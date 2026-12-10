@@ -11,6 +11,7 @@ let currentRoute = 'home';
 let pendingProfile = null;
 let storageOkay = true;
 let toastTimer;
+let revealNextChange = false;
 
 function validPlan(plan) {
   return plan && Array.isArray(plan.days) && plan.days.length > 0 && plan.days.length <= 3 && plan.days.every(d => typeof d.title === 'string' && Array.isArray(d.items) && d.items.every(i => typeof i.id === 'string' && typeof i.time === 'string' && typeof i.place === 'string' && Number.isFinite(i.cost)));
@@ -45,7 +46,9 @@ function appendMessage(role, text, sourceKeys = [], action = '') {
   state.messages = state.messages.slice(-80);
 }
 function activate(route) {
-  currentRoute = routeInfo[route] ? route : 'home';
+  const nextRoute = routeInfo[route] ? route : 'home';
+  if (nextRoute !== currentRoute) { clearTimeout(toastTimer); $('#toast').classList.remove('is-visible'); }
+  currentRoute = nextRoute;
   const isHome = currentRoute === 'home';
   document.body.classList.toggle('is-work', !isHome);
   $('#home-view').hidden = !isHome;
@@ -78,6 +81,19 @@ function setTab(tab) {
     $(`#tab-${name}`).setAttribute('aria-selected', String(active));
     $(`#tab-${name}`).tabIndex = active ? 0 : -1;
   }
+  if (tab === 'result') revealChanges();
+}
+function revealChanges() {
+  if (!revealNextChange || pendingProfile) return;
+  requestAnimationFrame(() => {
+    const panel = $('#result-pane');
+    const changed = panel.querySelector('.is-changed');
+    if (changed && panel.offsetParent !== null) {
+      revealNextChange = false;
+      const top = changed.getBoundingClientRect().top - panel.getBoundingClientRect().top + panel.scrollTop - 85;
+      panel.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+  });
 }
 function renderConversation() {
   $('#messages').innerHTML = state.messages.map(m => `<article class="message ${m.role}"><span class="message-label">${m.role === 'user' ? '我' : '江城搭子'}</span><div class="message-body">${esc(m.text)}</div>${m.sources?.length ? `<div class="message-sources"><span>资料来源</span>${m.sources.map(sourceButton).join('')}</div>` : ''}${m.action === 'plan' ? '<button class="message-action" data-tab="result">看看我的行程 ↗</button>' : m.action === 'checklist' ? '<button class="message-action" data-action="checklist">下载这份参访清单 ↗</button>' : ''}</article>`).join('');
@@ -89,6 +105,7 @@ function commitPlan(plan, profile, label) {
   if (state.plan) state.history.push({ plan: structuredClone(state.plan), profile: { ...state.profile }, label: state.lastChange });
   state.history = state.history.slice(-10);
   state.plan = plan; state.profile = { ...profile }; state.lastChange = label; pendingProfile = null;
+  revealNextChange = Boolean(plan.changedIds?.length);
 }
 function guessRoute(text, fallback) {
   if (/行程|[一二两三四五六七八九十\d]天|少走|室内|下雨|预算/.test(text)) return 'trip';
@@ -209,6 +226,7 @@ function renderTrip() {
   const { plan, profile } = state;
   const cost = estimate(plan);
   $('#result-content').innerHTML = `<div class="panel-paper itinerary-paper"><div class="trip-heading"><div class="trip-title-line"><div><span class="eyebrow">A LITTLE PLAN, A LOVELY JOURNEY</span><h2>我的武汉 <span>${plan.days.length} 日记</span></h2><p>${icon('pin')} ${esc(profile.area)}出发 · ${storageOkay ? '已保存在此设备' : '请下载留存'}</p></div><button class="secondary-button download-button" data-action="download" aria-label="下载我的行程">${icon('download')}<span class="button-label">下载</span></button></div><div class="profile-tags">${profileTags(pendingProfile || profile)}</div>${pendingProfile ? '<div class="profile-update"><span>偏好已修改，确认后重新安排行程。</span><div><button data-action="apply-preferences">更新行程</button><button class="cancel-update" data-action="cancel-preferences">取消</button></div></div>' : ''}</div><div class="trip-budget">${icon('leaf')}<span>给旅程留一点从容</span><strong>¥${cost.low}–${cost.high}<small>/ 人 · 示例估算</small></strong></div>${plan.days.map((d, index) => `<section class="itinerary-day" aria-label="第${index + 1}天行程"><div class="day-heading"><span class="day-number">DAY<strong>${String(index + 1).padStart(2, '0')}</strong></span><div><h3>${esc(d.title)}</h3><p>${esc(d.subtitle)}</p></div><span class="zone-label">${esc(d.zone)}</span></div><div class="timeline">${d.items.map(i => `<article class="trip-item ${plan.changedIds?.includes(i.id) ? 'is-changed' : ''}" data-item-id="${esc(i.id)}"><div class="item-top"><time class="item-time">${esc(i.time)}</time>${i.kind === 'indoor' ? '<span class="indoor-label">室内</span>' : ''}${plan.changedIds?.includes(i.id) ? `<span class="changed-label">${icon('check')}已调整</span>` : ''}<button class="edit-button" data-edit="${esc(i.id)}" aria-label="编辑第${index + 1}天${esc(i.time)}${esc(i.place)}">${icon('edit')}</button></div><div class="item-main"><div><h4>${esc(i.place)}</h4><div class="item-meta"><span>${icon('clock')}${esc(i.duration)}</span><span>参考 ¥${i.cost}/人</span></div><p>${esc(i.note)}</p><p class="transport-note">${esc(i.transport)}</p></div><img class="item-image" src="assets/${esc(i.image)}.webp" alt="${esc(i.place)}相关资料图片" width="64" height="63" loading="lazy"></div></article>`).join('')}</div></section>`).join('')}<div class="trip-foot"><div class="trip-notice">${icon('info')}<p>预算不含住宿和往返武汉的大交通；餐饮与市内交通为示例估算。${profile.budget && cost.low > profile.budget ? '目前估算已超过设定预算，可继续调整活动。' : ''}出发前请核对开放、预约、票价与实际交通，社区参访需要另行联系。</p></div><div class="trip-sources">${sourceButton('travel')}${profile.community ? sourceButton('community') : ''}</div></div></div>${state.history.length ? `<div class="undo-bar"><span>${icon('check')} ${esc(state.lastChange)}</span><button data-action="undo">${icon('undo')}撤销</button></div>` : ''}`;
+  revealChanges();
 }
 function renderCity() {
   $('#result-content').innerHTML = `<div class="panel-paper"><div class="city-panel-hero"><img src="assets/east-lake.webp" alt="武汉东湖的湖水与绿道" width="683" height="484"><div><h2>武汉，值得慢慢喜欢。</h2><p>一城三镇 · 两江风光 · 无数种日常</p></div></div><div class="panel-heading"><span class="eyebrow">PICK YOUR KIND OF WUHAN</span><h2>你想先遇见哪一面？</h2><p>从喜欢的风景开始，再把它放进你的旅程里。</p></div><div class="city-topic-list">${cityTopics.map(t => `<article class="city-topic"><img src="assets/${t.image}.webp" width="90" height="87" alt="${esc(t.tag)}相关武汉实景"><div><small>${esc(t.tag)}</small><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></div><button data-query="${esc(t.query)}" data-query-route="wuhan" aria-label="了解${esc(t.title)}">${icon('diagonal')}</button></article>`).join('')}</div><div class="panel-footer"><button class="primary-button" data-route="trip">把喜欢的武汉，排进行程 ${icon('arrow')}</button><div class="trip-sources">${sourceButton('travel')}${sourceButton('overview')}</div></div></div>`;
@@ -265,6 +283,9 @@ $('#resume-button').hidden = !state.plan;
 document.addEventListener('click', event => {
   const button = event.target.closest('button, a');
   if (!button) return;
+  if (button.classList.contains('skip-link')) {
+    event.preventDefault(); $('#main').tabIndex = -1; $('#main').focus(); return;
+  }
   if (button.dataset.close !== undefined) button.closest('dialog')?.close();
   if (button.dataset.route) navigate(button.dataset.route);
   if (button.dataset.tab) setTab(button.dataset.tab);
