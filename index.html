@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAF6F0">
+  <meta name="description" content="江城搭子，陪你认识武汉、安排旅程、走进数命SPU社区。">
+  <title>江城搭子 — 初来武汉，这一路我陪你</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="江城搭子，返回首页"><span id="brand-icon"></span><span class="brand-words">江城搭子<small>YOUR WUHAN COMPANION</small></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="主要导航">
+        <a href="#wuhan" data-nav="wuhan">认识武汉</a>
+        <a href="#trip" data-nav="trip">安排行程</a>
+        <a href="#community" data-nav="community">逛逛社区</a>
+        <a href="#saig" data-nav="saig">SPU 与大赛</a>
+      </nav>
+      <div class="header-actions"><span class="demo-tag"><span></span>资料演示版</span><button class="menu-toggle" id="menu-toggle" aria-label="展开导航" aria-controls="main-nav" aria-expanded="false"></button></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="home-view">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="short-line"></span>两江交汇处，遇见你的武汉</div>
+          <h1 id="hero-title">初来武汉，<br><span>这一路我陪你。</span></h1>
+          <p class="hero-description">看一城山水，尝一口烟火，遇见新的可能。<br>你的武汉之旅，从一句话开始。</p>
+          <form id="home-form" class="hero-input">
+            <label class="sr-only" for="home-query">说说你的武汉计划</label>
+            <textarea id="home-query" rows="2" maxlength="600" placeholder="来几天、和谁一起、想怎么玩？告诉我就好。"></textarea>
+            <div class="hero-input-bottom"><span><span class="mini-mascot"></span>江城搭子，帮你慢慢安排</span><button type="submit" class="send-button" aria-label="开始安排"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
+          </form>
+          <div class="hero-prompts"><span>试着问问</span><button data-query="两天，带爸妈，少走路">带爸妈轻松玩两天 ↗</button><button data-query="想了解数命SPU社区" data-query-route="community">去社区看看 AI ↗</button></div>
+          <button id="resume-button" class="resume-button" hidden>接着安排上次的旅程 <span>→</span></button>
+          <div class="hero-footnote"><span class="small-cross">✳</span> 每一种来武汉的理由，都值得好好安排。</div>
+        </div>
+        <div class="hero-visual" aria-label="武汉实景：月色中的黄鹤楼与长江江岸">
+          <div class="photo-main"><img src="assets/yellow-crane.webp" alt="月亮映照下的黄鹤楼，楼宇灯光温暖，远山呈青色" width="483" height="683" fetchpriority="high"><div class="photo-caption"><span>01 / 江城初见</span><strong>月上黄鹤楼</strong><span>WUHAN, A CITY TO FALL FOR.</span></div></div>
+          <div class="hero-stamp" aria-hidden="true"><span>WUHAN · CHINA</span><strong>江城<br>好时光</strong><span>慢 慢 喜 欢 你</span></div>
+          <div class="floating-memory"><img src="assets/river-evening.webp" width="369" height="504" alt="人们坐在武汉长江岸边欣赏晚霞"><div><span class="handwritten">江风刚刚好。</span><span class="memory-coordinate">沿着长江，散个步吧</span></div><span class="memory-arrow">↗</span></div>
+          <span class="vertical-note" aria-hidden="true">一半诗意，一半人间烟火。</span>
+        </div>
+      </section>
+
+      <section class="services container" aria-labelledby="services-title">
+        <div class="section-heading"><div><span class="eyebrow">A LITTLE HELP, A LOT TO EXPLORE</span><h2 id="services-title">今天，从哪里开始？</h2></div><span class="section-aside">四种相遇，都有搭子陪你 <span>↙</span></span></div>
+        <div class="entry-grid">
+          <a class="entry-card" href="#wuhan"><div class="entry-image"><img src="assets/east-lake.webp" alt="东湖绿道两侧的湖水与树木" width="683" height="484" loading="lazy"><span class="entry-number">01</span><span class="entry-image-label">山水 · 人文 · 烟火</span></div><div class="entry-content"><h3>认识武汉 <span>↗</span></h3><p>从两江三镇，走进一城日常。</p></div></a>
+          <a class="entry-card" href="#trip"><div class="entry-image"><img src="assets/ferry.webp" alt="武汉江岸的轮渡建筑和城市街景" width="296" height="414" loading="lazy"><span class="entry-number">02</span><span class="entry-image-label">你的时间，你的走法</span></div><div class="entry-content"><h3>安排行程 <span>↗</span></h3><p>说说你的想法，边聊边安排。</p></div></a>
+          <a class="entry-card" href="#community"><div class="entry-image"><img src="assets/community-1.webp" alt="数命SPU社区材料中的江岸里份实拍建筑" width="700" height="400" loading="lazy"><span class="entry-number">03</span><span class="entry-image-label">在江城，遇见新可能</span></div><div class="entry-content"><h3>逛逛社区 <span>↗</span></h3><p>看看 AI，认识一起做事的人。</p></div></a>
+          <a class="entry-card" href="#saig"><div class="entry-image entry-graphic" aria-hidden="true"><span class="entry-number">04</span><span class="graphic-type">人 <i>×</i> AI</span><span class="graphic-line"></span><span class="entry-image-label">SUPER PERSON UNIT</span></div><div class="entry-content"><h3>SPU 与大赛 <span>↗</span></h3><p>让一个人的创造，走得更远。</p></div></a>
+        </div>
+      </section>
+
+      <section class="city-note container" aria-labelledby="city-note-title"><div class="city-note-image"><img src="assets/hankou.webp" width="371" height="313" alt="武汉汉口的巴公房子与城市街巷" loading="lazy"><span>汉口 / 街巷里的旧时光</span></div><div class="city-note-copy"><span class="eyebrow">A NOTE FROM WUHAN</span><h2 id="city-note-title">不必赶路，<br>也能遇见好武汉。</h2><p>给过早留一点时间，给江风留一张长椅。<br>景点之外，这座城还有许多值得停下来的日常。</p><button class="text-link" data-query="一个人玩一天，住江汉路，想轻松一点">给我安排一场慢旅行 <span>↗</span></button></div><div class="city-note-seal" aria-hidden="true">慢<br>游<br>江<br>城</div></section>
+      <footer class="site-footer container"><a class="footer-brand" href="#home">江城搭子<span>把武汉，讲给你听。</span></a><p>基于你提供的武汉与数命 SPU 材料制作 · 交互预览</p><button class="text-link" data-action="all-sources">资料与说明 ↗</button></footer>
+    </div>
+
+    <section id="work-view" class="work-view container" hidden aria-labelledby="work-title">
+      <div class="work-heading"><div><a href="#home" class="back-link">← 回到首页</a><h1 id="work-title"></h1></div><div class="work-heading-right"><span class="work-kicker" id="work-kicker"></span><button class="icon-text secondary-button" data-action="reset" id="reset-button"></button></div></div>
+      <div class="mobile-tabs" role="tablist" aria-label="服务内容"><button id="tab-chat" role="tab" aria-selected="true" aria-controls="chat-pane" data-tab="chat">和搭子聊聊</button><button id="tab-result" role="tab" aria-selected="false" aria-controls="result-pane" data-tab="result">我的行程</button></div>
+      <div class="workspace-grid" data-active-tab="chat" id="workspace-grid">
+        <section class="chat-pane" id="chat-pane" aria-label="与江城搭子的对话">
+          <div class="concierge-heading"><span class="avatar"></span><div><strong>江城搭子</strong><span><i></i> 你好，欢迎来武汉</span></div><span class="concierge-tag">你的城市搭子</span></div>
+          <div id="messages" class="messages" role="log" aria-label="对话记录" aria-live="polite" aria-relevant="additions"></div>
+          <div class="chat-bottom"><div id="quick-actions" class="quick-actions"></div><form id="chat-form" class="chat-input"><label class="sr-only" for="chat-query">给江城搭子发送消息</label><textarea id="chat-query" rows="2" maxlength="600" placeholder="说说你的想法，我们接着聊…"></textarea><button type="submit" class="send-button" aria-label="发送消息" id="chat-send"></button></form><p class="chat-disclaimer">本地资料交互演示 · 暂未连接在线模型 <button data-action="all-sources">了解资料</button></p></div>
+        </section>
+        <section class="result-pane" id="result-pane" aria-label="行程与资料"><div id="result-content"></div></section>
+      </div>
+    </section>
+  </main>
+  <dialog id="source-dialog" class="modal source-modal" aria-labelledby="source-title"><div class="modal-top"><span class="eyebrow">A LITTLE MORE CONTEXT</span><button class="icon-button" data-close aria-label="关闭资料说明"></button></div><h2 id="source-title">每一段介绍，都有来处。</h2><div id="source-content"></div><p class="modal-footnote">本页整理于 2026 年 12 月 10 日。整理日期不代表原始资料发布日期。</p></dialog>
+  <dialog id="edit-dialog" class="modal" aria-labelledby="edit-title"><div class="modal-top"><span class="eyebrow">MAKE IT YOURS</span><button class="icon-button" data-close aria-label="关闭行程编辑"></button></div><h2 id="edit-title">按你的想法，改一改。</h2><form id="edit-form"><input type="hidden" id="edit-id"><label for="edit-time">时间</label><input id="edit-time" type="time" required><label for="edit-place">地点或活动</label><input id="edit-place" maxlength="60" required><label for="edit-note">给自己的备注</label><textarea id="edit-note" rows="3" maxlength="240"></textarea><p class="form-hint">更换地点后，交通、预约和费用需要重新核对。</p><button class="primary-button" type="submit">保存这处修改</button></form></dialog>
+  <dialog id="reset-dialog" class="modal small-modal" aria-labelledby="reset-title"><div class="modal-top"><span class="eyebrow">A FRESH START</span><button class="icon-button" data-close aria-label="关闭重新开始确认"></button></div><h2 id="reset-title">开始一段新的旅程？</h2><p>这会清除本设备保存的对话与行程。想留个纪念，可以先下载当前行程。</p><div class="modal-actions"><button class="secondary-button" data-close>接着这次的安排</button><button class="primary-button" data-action="confirm-reset">重新开始</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="container">请启用 JavaScript，以使用对话和行程编辑。武汉介绍与服务入口仍可在首页浏览。</p></noscript>
+</body>
+</html>
